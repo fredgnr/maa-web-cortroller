@@ -1,0 +1,21 @@
+services:
+  maa-scheduler:
+    build: .
+    container_name: maa-scheduler
+    ports:
+      - "3000:3000"   # HTTPS
+      - "3001:3001"   # HTTP
+    volumes:
+      - maa-data:/app/data
+      - ./certs/server.key:/app/certs/server.key:ro
+      - ./certs/server.crt:/app/certs/server.crt:ro
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/maa.db
+      - SSL_KEY_PATH=/app/certs/server.key
+      - SSL_CERT_PATH=/app/certs/server.crt
+
+volumes:
+  maa-data:
+    driver: local
